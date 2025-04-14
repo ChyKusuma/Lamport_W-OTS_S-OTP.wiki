@@ -1,4 +1,4 @@
-# Signing Device One-Time Password
+# Signing Device for One-Time Password
 
 ### Introducing S-OTP: A Modern, Post-Quantum One-Time Password System
 
@@ -48,6 +48,8 @@ Traditional One-Time Password (OTP) systems like HOTP (HMAC-based OTP) and TOTP 
 ### ✅ How This `otp` Package Solves Modern OTP Challenges
 This package implements a **Post-Quantum Secure, Memory-Hard, and Replay-Proof OTP system**
 built on Winternitz-based Lamport One-Time Signatures and Merkle trees.
+
+![Lamport Key](https://github.com/ChyKusuma/Lamport_W-OTS_S-OTP/blob/main/.github/workflows/lamportkey/Screenshot%202025-04-15%20at%2001.02.41.png)
 
 🔐 Core Features:
 - **Winternitz One-Time Signatures (WOTS)**:

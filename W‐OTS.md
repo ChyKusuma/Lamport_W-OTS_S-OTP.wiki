@@ -48,14 +48,14 @@ built on Winternitz-based Lamport One-Time Signatures and Merkle trees.
 
 🔐 Core Features:
 - **Winternitz One-Time Signatures (WOTS)**:
-   - Each OTP is signed with a cryptographic signature derived from WOTS, not just a guessable code.
-   - The Winternitz base-w parameter improves efficiency over classic Lamport signatures.
+   - Each OTP is signed with a cryptographic signature derived from $WOTS$, not just a guessable code.
+   - The Winternitz $base-w$ parameter improves efficiency over classic Lamport signatures.
    - OTPs are bound to a message via SHAKE256 hashes, preventing replay attacks.
    - Signatures are unforgeable without the private key, and each key is used once.
      
 - **Merkle Tree Root as Public Key**:
   - The public key segments (WOTS) are committed to a Merkle tree to derive a reusable `rootHash`.
-  - This root hash binds: UserID + DeviceToken + WOTS Public Key → ensuring strong user/device identity.
+  - This root hash binds: $UserID + DeviceToken + WOTS Public Key → ensuring strong user/device identity$.
   - The root serves as the system’s trust anchor for verifying OTPs.
   
 - **Memory-Hard Argon2id Key Derivation**:

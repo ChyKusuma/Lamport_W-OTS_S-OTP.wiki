@@ -4,6 +4,9 @@
 
 >### From [Leslie Lamport, 1979](https://www.microsoft.com/en-us/research/publication/constructing-digital-signatures-one-way-function/) to the Quantum World.
 
+![Register](https://github.com/ChyKusuma/Lamport_W-OTS_S-OTP/blob/main/.github/workflows/register/Screenshot%202025-04-15%20at%2000.40.33.png)
+![Verify](https://github.com/ChyKusuma/Lamport_W-OTS_S-OTP/blob/main/.github/workflows/verify/Screenshot%202025-04-15%20at%2000.41.20.png)
+
 S-OTP (Signing Device One-Time Password) is a next-generation authentication system built to be quantum-secure, cryptographically signed, non-replayable, and memory-hard to attack—without relying on shared secrets or symmetric keys.
 
 Unlike traditional OTP systems that use time or counters with a shared secret, S-OTP takes a fundamentally different approach. It generates OTPs from digital signatures using [Winternitz One-Time Signatures (WOTS)](https://en.wikipedia.org/wiki/Hash-based_cryptography)—a hash-based signature scheme proven to be secure even against quantum computers.

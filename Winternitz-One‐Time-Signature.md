@@ -125,7 +125,7 @@ Stored in otpdb with signature, root hash, and timestamps
 This OTP system uses Winternitz One-Time Signature (WOTS) keys organized into a Merkle tree, with the Merkle root acting as a compact identity anchor. OTPs are derived from this root, a cryptographically secure nonce, and a high-resolution timestamp. Hashing is performed with SHAKE256, a secure XOF, to produce unpredictable, time-limited OTPs.
 
 
-1. Key Pair Generation
+**1. Key Pair Generation**
 
 Deterministically generate a WOTS key pair from the userID and deviceToken:
 
@@ -133,7 +133,7 @@ $$
 (sk, pk) ← GenerateLamportKeyPair(userID, deviceToken)
 $$
 
-2. Merkle Tree Construction
+**2. Merkle Tree Construction**
 
 Build a Merkle tree using the public key and extract the root:
 
@@ -141,7 +141,7 @@ $$
 rootHash ← MerkleRoot(p_₀, pk_₁, ..., pk_ₙ)
 $$
 
-Nonce Generation
+**3. Nonce Generation**
 
 Create a secure 128-bit nonce:
 
@@ -149,7 +149,7 @@ $$
 nonce ← Random(128) ∈ {0,1}^{128}
 $$
 
-Timestamp Capture
+**4. Timestamp Capture**
 
 Capture current time in nanoseconds:
 
@@ -157,7 +157,7 @@ $$
 t ← time.Now().UnixNano()
 $$
 
-Combine for Seed
+**5. Combine for Seed**
 
 Concatenate root, nonce, and timestamp:
 
@@ -165,7 +165,7 @@ $$
 seed ← rootHash ∥ nonce ∥ t
 $$
 
-SHAKE256 Hashing
+**6. SHAKE256 Hashing**
 
 Generate XOF output:
 
@@ -173,7 +173,7 @@ $$
 H ← SHAKE256(seed)
 $$
 
-OTP Derivation
+**7. OTP Derivation**
 
 Convert `H` into a readable OTP:
 
@@ -181,7 +181,7 @@ $$
 otp ← ConvertToCharset(H, length)
 $$
 
-Store OTP + Metadata
+**8. Store OTP + Metadata**
 
 Save OTP with expiry info and nonce for later validation:
 

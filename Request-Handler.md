@@ -65,6 +65,7 @@ This ensures:
 ✍️ Signature Verification
 
 To prevent unauthorized requests:
+
 Let:
 
 - $m = UID || DID || LamportKey$

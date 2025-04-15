@@ -8,17 +8,6 @@ This package implements a post-quantum-secure One-Time Password (OTP) system usi
 - SHAKE256 (XOF) for hashing
 - A custom OTP alphabet and expiration window
 
-
-Function | Purpose
-Argon2idHash | Generate Argon2id base64 hash of a string
-VerifyArgon2idHash | Compare string to stored Argon2id hash
-GetExpirationTimes | Returns (issuedAt, expiresAt) timestamps
-GenerateLamportKeyPair | Derives WOTS key pair and Merkle root
-Sign | Creates WOTS signature on a message
-SelectArgon2Params | Platform-specific Argon2id tuning
-
-
-
 ## 🔐 Cryptographic Concepts
 
 Argon2id Key Derivation

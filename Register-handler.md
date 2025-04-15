@@ -121,11 +121,11 @@ $$
 ## Concepual diagram
 
 ```bash
-                       [Merkle Root]
-                             │
-               ┌─────────────┴─────────────┐
-               │                           │
-        SHA256(Leaf1 ∥ Leaf2)       SHA256(Leaf3 ∥ Leaf4)
+                     [Merkle Root]
+                           │
+             ┌─────────────┴─────────────┐
+             │                           │
+ SHA256(Leaf_l1 ∥ Leaf_l2)       SHA256(Leaf_r3 ∥ Leaf_r4)
              │                           │
      ┌───────┴───────┐           ┌───────┴───────┐
      │               │           │               │

@@ -118,7 +118,7 @@ $$
 
 
 
-## Concepual diagram
+## Conceptual diagram
 
 ```bash
                      [Merkle Root]

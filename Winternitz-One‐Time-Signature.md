@@ -66,7 +66,7 @@ $$
 
 The public key for a WOTS key pair is the collection of final hash values. These are combined using a Merkle tree to compute a reusable root hash.
 
-If ${PK_0,PK_1,...,PK n−1} are the public WOTS segments:
+If ${PK_0,PK_1,...,PK n−1}$ are the public WOTS segments:
 
 $$
 MerkleRoot=H(H(...H(PK_0∥PK_1)...))
@@ -107,9 +107,9 @@ User authenticates
 
 🔢 OTP Format
 
-Character set: ABCDEFGHJKLMNPQRSTUVWXYZ23456789
-Expiry: 200 seconds
-Stored in otpdb with signature, root hash, and timestamps
+-  Character set: ABCDEFGHJKLMNPQRSTUVWXYZ23456789
+- Expiry: 200 seconds
+- Stored in otpdb with signature, root hash, and timestamps
 
 
 📌 Security Notes

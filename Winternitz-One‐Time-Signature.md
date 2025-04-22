@@ -162,7 +162,7 @@ hashTree.Root=pubkey
 $$
 
 
-## Merkle Tree Root
+### 3. Merkle Tree Root
 
 Merkle Trees are used in GenerateLamportKeyPair to compress the WOTS public key (67 segments, 32 bytes each) into a single 32-byte root hash, stored as the user's cryptographic identity. The tree is constructed by pairwise hashing public key segments until a single root is obtained. This root is stored in the database and used in GenerateOTP and Verify to anchor OTP generation and signature validation.
 The BuildHashTree function (not shown) is assumed to implement a binary Merkle Tree using SHAKE256, ensuring efficient storage and verification.
@@ -207,7 +207,7 @@ Security Properties
 - Post-Quantum Security: Depends on the collision resistance of SHAKE256.
 
 
-**SHAKE256 Hashing**
+### 4. SHAKE256 Hashing
 
 SHAKE256, an extendable-output function (XOF) from the SHA-3 family, is used throughout the package for hashing operations, including WOTS key generation, signing, verification, and OTP generation. Unlike fixed-output hash functions (e.g., SHA-256), SHAKE256 allows variable-length output, making it ideal for generating keys, signatures, and OTPs. Its resistance to length-extension attacks enhances security.
 In GenerateOTP, SHAKE256 hashes a combination of the Merkle root, nonce, and timestamp to produce a 64-byte output, which is converted into an OTP.
@@ -239,7 +239,7 @@ Security Properties
 - Length-Extension Resistance: Prevents attackers from extending a hash to forge signatures or OTPs.
 - Post-Quantum Security: SHAKE256 is believed to be quantum-resistant, assuming sufficient output length.
 
-**OTP Generation**
+### 5. OTP Generation
 
 The GenerateOTP function generates a cryptographically secure, time-limited OTP using the stored Merkle root hash, a random nonce, and a nanosecond timestamp. The inputs are hashed with SHAKE256 to produce a 64-byte output, which is converted into a human-readable OTP using a custom charset. The OTP is stored in otpdb with metadata (nonce, issuance, and expiration times) for later verification.
 The use of a stored RootHash avoids regenerating WOTS keypairs, improving efficiency while maintaining security through the nonce and timestamp.

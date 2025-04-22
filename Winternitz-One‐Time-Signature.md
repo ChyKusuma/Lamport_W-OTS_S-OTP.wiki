@@ -67,7 +67,7 @@ The code uses a Winternitz parameter $w=16$(4 bits per chain) and $n=67$ chains 
 
 For each chain $i∈{0,1,…,n−1}$:
 
-**Generate private key:** 
+**2.1 Generate private key:** 
 
 $$
 private[i]=SHAKE256(finalSeed∥i)
@@ -76,7 +76,7 @@ $$
 - $finalSeed$: Combined Argon2id seed, nonce, and random bytes
 - $i$: Chain index as a domain separator
 
-**Compute public key:**
+**2.2 Compute public key:**
 
 $$
 public[i]=hash^w−1(private[i])
@@ -86,7 +86,7 @@ $$
 - $w−1=15$ iterations
 
 
-**Signing**
+**2.3 Signing**
 
 Given a message $M$:
 
@@ -133,7 +133,7 @@ $$
 \text{signature}[i] = \text{hash}^{\text{baseW}[i]}(\text{private}[i]) \quad \forall i \in \{0, 1, \dots, n - 1\}
 $$
 
-**Verification**
+**2.4 Verification**
 
 Given message $M$, signature, and public key (Merkle root):
 
@@ -160,8 +160,6 @@ $$
 $$
 hashTree.Root=pubkey
 $$
-
-
 
 
 ## Merkle Tree Root

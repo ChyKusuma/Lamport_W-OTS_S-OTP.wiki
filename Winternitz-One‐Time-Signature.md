@@ -6,6 +6,7 @@ The package includes the following key components:
 - Merkle Trees: Compresses WOTS public keys into a single root hash for verification.
 - OTP Generation: Produces time-limited, nonce-bound OTPs using a stored Merkle root hash.
 - Signature Verification: Validates WOTS signatures against a Merkle root.
+- **[On-Demands key generation](https://github.com/ChyKusuma/Lamport_W-OTS_S-OTP/wiki/On%E2%80%90Demand-key-generation)**
 
 The OTP system is designed to be secure against quantum attacks, efficient in storage, and robust against replay attacks through the use of nonces and high-precision timestamps.
 

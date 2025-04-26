@@ -97,7 +97,7 @@ $$
 H=SHAKE256(M)∈{0,1}256
 $$
 
-- Convert to base$-w$: 
+- Convert to base $-w$: 
 
 $$
 H→{h0,h1,…,h63}∈[0,w−1]
@@ -115,7 +115,7 @@ $$
 C = \sum_{i=0}^{63}(w - 1 - h_i)
 $$
 
-- Convert checksum to base-$w$ (3 digits): 
+- Convert checksum to base $-w$ (3 digits): 
 
 $$
 {c0,c1,c2}←C mod w

@@ -143,7 +143,7 @@ If JSON encoding fails, it returns 500 Internal Server Error.
 
 
 
-### conceptual Merkle tree diagram
+### 3. Conceptual Merkle tree diagram
 
 ```bash
                      [Merkle Root]
@@ -160,3 +160,70 @@ SHA256(UserID)  SHA256(DeviceID) SHA256(DeviceToken) SHA256(HashedSeedOrKey)*
 
 ```
 
+### 4. ASCII Diagram for Registration Flow
+
+
+```bash
+
+Client                              Server
+  |                                  |
+  |  1. User enters Code Name       |
+  |     (min 12 chars)             |
+  |  2. Selects key choice:         |
+  |     a. Generate New Seed        |
+  |     b. Enter Existing Key       |
+  |  3. Validates inputs:           |
+  |     a. Code Name non-empty      |
+  |     b. Seed or key provided     |
+  |     c. Key length (67*32*2)     |
+  |  4. Collects device info:       |
+  |     a. OS-specific details      |
+  |     b. MAC address (if avail)   |
+  |     c. Fallback for unsupported |
+  |  5. Generates device_id         |
+  |     (GetDeviceID(device_info))  |
+  |  6. Generates key pair:         |
+  |     a. New seed: deterministic  |
+  |     b. Existing key: decode,    |
+  |        generate pub/WOTS keys   |
+  |  7. Serializes private key      |
+  | --- POST /register ------------->|  (RegisterHandler)
+  |  {user_id, device_id,           |
+  |   device_info, pub_key,         |
+  |   seed_or_key, is_seed}         |
+  |                                  |  1. Validate POST method
+  |                                  |  2. Decode JSON into RegisterRequest
+  |                                  |  3. Validate user_id (min 12 chars)
+  |                                  |  4. Check user_id not registered (keydb.Get)
+  |                                  |     a. Return 409 Conflict if exists
+  |                                  |  5. Generate device_id if empty
+  |                                  |     (GetDeviceID(device_info))
+  |                                  |  6. Validate pub_key (32 bytes, hex)
+  |                                  |  7. Generate device_token
+  |                                  |     (hash user_id, device_id)
+  |                                  |  8. Hash seed_or_key (SHA-256)
+  |                                  |  9. Build Merkle tree:
+  |                                  |     a. Leaves: SHA256(user_id),
+  |                                  |        SHA256(device_id),
+  |                                  |        SHA256(device_token),
+  |                                  |        SHA256(hashed_seed_or_key)*
+  |                                  |     b. Compute root_hash
+  |                                  | 10. Store user in keydb (keydb.Store)
+  |                                  |     a. user_id, device_id, device_token
+  |                                  |     b. pub_key, root_hash, lamport_key
+  |                                  |     c. hashed_seed_or_key, index=0
+  | <--- 201 Created ----------------|  {device_id, device_token, root_hash, pub_key}
+  |  {device_id, device_token,      |
+  |   root_hash, pub_key}           |
+  |  8. Store private key:          |
+  |     a. LevelDB (keyManager)     |
+  |     b. .dat file (0600 perms)   |
+  |  9. Update state:               |
+  |     a. device_id, device_token  |
+  |     b. root_hash, lamport_key   |
+  |     c. pub_key, private_key     |
+  |     d. seed_or_key, key_choice  |
+  |     e. code_name                |
+  | 10. Display "✅ Registration     |
+  |     successful"                 |
+```

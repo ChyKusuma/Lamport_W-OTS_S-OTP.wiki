@@ -2,135 +2,161 @@ This document describes the user registration handler in the handlers package, w
 
 ## Overview
 
-The RegisterHandler function handles user registration by:
-  - Validating and decoding incoming JSON requests.
-
-  - Generating a device token and Lamport key pair.
-
-  - Constructing a Merkle tree from user data.
-
-  -  Storing user information in a database.
-
-  -  Returning a JSON response with registration details.
-
-The system integrates post-quantum cryptography and Lamport signatures to ensure secure OTP generation and verification, with Merkle trees providing efficient data integrity checks.
+![registration process](https://github.com/ChyKusuma/Lamport_W-OTS_S-OTP/blob/main/.github/workflows/register/Screenshot%202025-07-16%20at%2000.32.28.png)
 
 
-## Workflow
+### 1. User Interaction
 
-The registration process follows these steps:
+* Enter Code Name:The user enters a Code Name in the codeNameEntry field, which serves as the userID. The Code Name must be at least 12 characters long to ensure uniqueness and security.
+* If the Code Name is empty or shorter than 12 characters, the GUI displays an error (" Code Name required" or " Code Name must be at least 12 characters") and logs the failure (logger.ErrorLogger).
 
-- Request Validation:
-  - Verify that the `HTTP` method is `POST`.
+* Choose Key Option:The user selects one of two options via the keyChoice radio group:Generate New Seed: The user clicks a button it will generate a cryptographically secure rand seed between 12, 14,16 length chars.
 
-  - Decode the JSON request body into a RegisterRequest struct.
+* Enter Existing Seed: The user enters a hex-encoded private key (67 segments of 32 bytes, serialized as hex) in the privateKeyEntry field. The key must be exactly 67*32*2 characters long (hex-encoded).
 
-  - If DeviceID is empty, generate a unique one using `GetDeviceID()`.
-
-- Device Token Generation:
-  - Compute a device token as a SHA-256 hash of `UserID` and `DeviceID`.
-  - See generateDeviceToken function for details.
-
-- Lamport Key Pair Generation:
-  - Generate a Lamport key pair using otp.GenerateLamportKeyPair(UserID, DeviceToken).
-  - The public key is serialized for storage and response.
-
-- Merkle Tree Construction:
-  - Acquire a mutex lock to ensure thread-safe Merkle tree computation.
-
-- Create Merkle tree leaves from:
-  - UserID
-  - DeviceID
-  - Serialized Lamport public key
-  - Post-quantum public key
-  - Device token
-  - Build the Merkle tree and compute its hex-encoded root hash.
-
-- User Data Storage:
-  - Create a User struct with registration details.
-  - Store the user in the database using `keydb.Store(user)`.
-
-- Response Construction:
-  - Convert the Lamport public key to a list of hex strings.
-
-- Return a JSON response with:
-  - `device_id`: The assigned device ID.
-  - `device_token`: The generated token.
-  - `root_hash`: The Merkle tree root hash.
-  - `lamport_key`: The hex-encoded Lamport public key.
-
-- Error Handling:
-  - Return appropriate HTTP status codes and error messages for invalid requests, serialization failures, or database errors.
-
-
-## Notations
-
-**1. Device Token Generation**
-
-If the device_id is not provided, a random one is generated. The device token is then generated using a SHA-256 hash of the user_id and device_id:
-
-$$
-DeviceToken=SHA256(UserID∥DeviceID)
-$$
-
-**Step 2: Lamport Key Generation**
-
-Next, the Lamport key pair is generated using the user_id and the device_token:
-
-$$
-(Lamport_SK,Lamport_PK)=GenerateLamportKeyPair(UserID,DeviceToken)
-$$
-
-- Lamport_SK: Private key (2 × 256 random 256-bit values)
-- Lamport_PK: Public key (Hash of each private key entry)
-
-
-**3. Merkle Tree Construction**
-
-To ensure secure registration, the system constructs a Merkle tree. The Merkle tree leaves are generated using:
-
-- user_id
-- device_id
-- serialized_lamport_public_key
-- pq_public_key
-- device_token
-
-Each input is hashed:
-
-$$
-Leaf_i=SHA256(Input_i), for i=1 to 5
-$$
-
-
-Next, the internal nodes of the Merkle tree are computed:
-
-$$
-Node_p=SHA256(Node_l∥Node_r)
-$$
-
-The Merkle root is derived from these leaves:
-
-$$
-RootHash=MerkleRoot(Leaf_1,Leaf_2,...,Leaf_5)
-$$
+* Click Register:When the user clicks the "Register" button, the registerButton handler is triggered, initiating the registration process.
 
 
 
-## Conceptual diagram
+### 2. Registration Process 
+
+(Client-Side, from GUI and core/register.go)
+
+* Input Validation:The GUI checks if the Code Name is non-empty and at least 12 characters long. If not, it displays an error and exits.
+  * If "Generate New Seed" is selected, it verifies that generatedSeedLabel.Text is not empty. If empty, it displays " Generate a seed first" and exits.
+  * If "Enter Existing Seed" is selected, it checks that privateKeyEntry.Text is not empty and has the correct length (67*32*2 for hex-encoded 67 segments of 32 bytes). If invalid, it displays " Private key required" or " Invalid private key length" and exits.
+
+
+* Collect Device Information:
+  * The client retrieves platform-specific device information using functions like core.GetWindowsInfo, core.GetMacInfo, core.GetLinuxInfo, core.GetAndroidInfo, or core.GetIOSInfo, depending on the operating system (runtime.GOOS).
+  * If the platform is unsupported, it uses fallback info (model: "Unknown Device", os_version: runtime.GOOS + " Unknown").
+  * The MAC address is added to deviceInfo if available (core.GetMACAddress).
+  * If os_version is missing, it’s set to runtime.GOOS + " " + runtime.GOARCH.
+
+    >  **🔐 Important Note**
+    >  We do not collect or store any raw device identifiers or personal hardware data in any database.
+    > ✅ Purpose: Device uniqueness for key binding.
+    > ❌ Not for: Tracking, telemetry, or surveillance.
+
+* Generate or Process Key Pair:
+  * If Using a New Seed:The core.Register function calls lamport.GenerateLamportKeyPair(userID+seedOrKey, deviceID) to generate a deterministic Lamport key pair (private key, public key, and WOTS public key) using the Code Name concatenated with the seed and the computed deviceID (from GetDeviceID(deviceInfo)).
+  * If key generation fails, an error is logged and returned, causing the GUI to display " Registration failed: failed to generate key pair".
+
+* If Using an Existing Key:
+  * The provided seedOrKey is assumed to be a hex-encoded serialized private key (67*32 bytes).
+  * The client decodes it (hex.DecodeString), validates its length, and deserializes it into 67 segments of 32 bytes.
+  * It generates the corresponding public key (lamport.GeneratePublicKeyFromPrivate) and WOTS public key (lamport.GenerateWOTSPublicKey).
+  * If any step fails (decoding, length validation, or key generation), an error is logged and displayed.
+
+
+* Serialize Private Key:
+  * The private key is serialized using keys.SerializePrivateKey (gob encoding) for secure storage.
+  * If serialization fails, an error is logged and displayed.
+
+* Send Registration Request:
+  * The client constructs a RegisterRequest with:UserID: Code Name.
+  * DeviceID: Generated from deviceInfo using GetDeviceID.
+  * DeviceInfo: Platform-specific device details.
+  * PubKey: Hex-encoded WOTS public key.
+  * SeedOrKey: The seed or private key provided.
+  * IsSeed: Boolean indicating whether a seed or key was used.
+
+The request is marshaled to JSON and sent to the server via POST /register using utils.SendPost.
+
+
+* Handle Server Response:
+  * If the server responds with 201 Created, the client parses the response to extract device_id, device_token, and root_hash. 
+  * If any are missing or invalid, an error is logged and displayed.
+  * If the response status is not 201, an error is logged and displayed (" Registration failed: <server message>").
+
+* Store Private Key:
+  * The client stores the private key in LevelDB using keyManager.StoreKey(deviceToken, rootHash, privateKey).
+  * It also writes the serialized private key to a .dat file in the keys.KeyStoreDir directory (filename: <deviceToken>_<rootHash>.dat) with secure permissions (0600).
+  * The file is locked using unix.Flock to prevent concurrent access, truncated, and written. Permissions are verified and corrected if needed.
+  * If any storage operation fails (LevelDB, file creation, locking, writing, or permissions), an error is logged and displayed.
+
+
+* Update Application State:
+  * The client updates the global state (core.GetState) with:CurrentDeviceID: device_id from the server.
+  * CurrentDeviceToken: device_token from the server.
+  * CurrentRootHash: root_hash from the server.
+  * CurrentLamportKey: Public key segments.
+  * CurrentPubKey: WOTS public key.
+  * CurrentPrivateKey: Private key segments.
+  * CurrentSeedOrKey: The seed or key used.
+  * CurrentKeyChoice: The selected key choice.
+  * CurrentCodeName: The Code Name.
+
+The state is locked during updates to ensure thread safety.
+
+
+* Registration Process (Server-Side, from handlers/register.go)
+
+* Validate Request:
+  * The server checks that the request is a POST to /register. If not, it returns 405 Method Not Allowed.
+  * It decodes the JSON request into a RegisterRequest struct. If decoding fails, it returns 400 Bad Request.
+
+* Validate UserID:
+  * The server checks if the UserID (Code Name) is already registered in keydb. If so, it returns 409 Conflict.
+  * It validates that UserID is non-empty and at least 12 characters long. If not, it returns 400 Bad Request.
+
+* Generate or Validate Device ID:
+  * If DeviceID is empty or "unknown-device", the server generates a new DeviceID using core.GetDeviceID(deviceInfo).
+  * If generation fails, it returns 400 Bad Request.
+
+* Validate Public Key:
+  * The server decodes the provided PubKey (hex-encoded WOTS public key). 
+  * It must be exactly 32 bytes long. If decoding fails or the length is invalid, it returns 400 Bad Request.
+
+* Generate Device Token:
+  * The server generates a deviceToken by hashing UserID and DeviceID using generateDeviceToken.
+
+* Compute Merkle Tree:
+  * The server hashes SeedOrKey (if provided) using SHA-256 to create hashedSeedOrKey.
+  * It constructs a Merkle tree with leaves:SHA256(UserID)
+  * SHA256(DeviceID)
+  * SHA256(DeviceToken)
+  * SHA256(HashedSeedOrKey) (if provided)
+
+The leaves are hashed, and a Merkle tree is built using BuildLeaves and BuildTree. The root hash is computed as RootHashHex.
+
+* Store User:
+  * The server creates a models.User record with:UserID: Code Name.
+  * DeviceID: Generated or provided device ID.
+  * DeviceToken: Generated token.
+  * PubKey: Decoded WOTS public key.
+  * RootHash: Computed Merkle root hash.
+  * LamportKey: Same as PubKey.
+  * Index: 0 (for key usage tracking).
+  * HashedSeedOrKey: Hashed seed or key.
+
+The user is stored in keydb using keydb.Store. If storage fails, it returns 500 Internal Server Error.
+
+
+* Send Response:
+  * The server responds with 201 Created and a JSON payload containing:device_id: Device ID.
+  * device_token: Device token.
+  * root_hash: Merkle root hash.
+  * pub_key: Provided public key.
+
+If JSON encoding fails, it returns 500 Internal Server Error.
+
+
+
+### conceptual Merkle tree diagram
 
 ```bash
                      [Merkle Root]
                            │
              ┌─────────────┴─────────────┐
              │                           │
- SHA256(Leaf_l1 ∥ Leaf_l2)       SHA256(Leaf_r3 ∥ Leaf_r4)
+ SHA256(Leaf_1 ∥ Leaf_2)         SHA256(Leaf_3 ∥ Leaf_4)
              │                           │
      ┌───────┴───────┐           ┌───────┴───────┐
      │               │           │               │
-SHA256(UserID)  SHA256(DeviceID) SHA256(LamportKey)
-                                         │
-                                SHA256(PQPublicKey)
-                                         │
-                                SHA256(DeviceToken)
+SHA256(UserID)  SHA256(DeviceID) SHA256(DeviceToken) SHA256(HashedSeedOrKey)*
+                                         (* optional, included if SeedOrKey provided)
+
 
 ```
+

@@ -13,7 +13,7 @@
 
 # Introduction
 
-The author's work is extended from [RFC-623](https://datatracker.ietf.org/doc/html/rfc6238) that combined and utilised [Winternitz One-Time Signatures (WOTS)](https://en.wikipedia.org/wiki/Hash-based_cryptography)—a hash-based signature scheme proven to be secure even against quantum computers.
+The author's work is extended from [RFC-623](https://datatracker.ietf.org/doc/html/rfc6238) that combined and utilised [Winternitz One-Time Signatures (WOTS)](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/12/Constructing-Digital-Signatures-from-a-One-Way-Function.pdf)—a hash-based signature scheme proven to be secure even against quantum computers.
 
 S-OTP works like a cryptographic “magic-box” that processes, validates, and verifies every OTP request before instructing the main server to either grant or deny access. Unlike traditional systems that simply compare OTP strings, S-OTP performs a full cryptographic verification of the digital signature tied to each OTP. This process ensures that every request is not only time-sensitive but also cryptographically bound to a specific user ID, device ID, and key pair that were securely registered during the initial enrollment phase.
 

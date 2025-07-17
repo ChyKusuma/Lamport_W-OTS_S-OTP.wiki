@@ -1,4 +1,4 @@
-# From [Leslie Lamport, 1979](https://www.microsoft.com/en-us/research/publication/constructing-digital-signatures-one-way-function/) to the Quantum World.
+# From [Leslie Lamport, 1979](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/12/Constructing-Digital-Signatures-from-a-One-Way-Function.pdf) to the Quantum World.
 
 
 # Directory

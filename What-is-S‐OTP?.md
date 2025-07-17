@@ -17,7 +17,7 @@ The author's work is extended from [RFC-623](https://datatracker.ietf.org/doc/ht
 
 S-OTP works like a cryptographic “magic-box” that processes, validates, and verifies every OTP request before instructing the main server to either grant or deny access. Unlike traditional systems that simply compare OTP strings, S-OTP performs a full cryptographic verification of the digital signature tied to each OTP. This process ensures that every request is not only time-sensitive but also cryptographically bound to a specific user ID, device ID, and key pair that were securely registered during the initial enrollment phase.
 
-![pqcotp](https://github.com/ChyKusuma/Lamport_W-OTS_S-OTP/blob/main/.github/workflows/pqc/pqc.png)
+![pqc](https://github.com/ChyKusuma/Lamport_W-OTS_S-OTP/blob/main/.github/workflows/pqc/OTP%20PQC.png)
 
 Each user’s identity (userID) and device fingerprint (deviceID) are combined and used as a deterministic seed to derive their private signing keys. These keys are then organized into a Merkle tree, allowing many one-time signatures to be verified using a single, reusable Merkle root hash. This setup ensures both forward secrecy and efficient key management without requiring storage of every public key.
 

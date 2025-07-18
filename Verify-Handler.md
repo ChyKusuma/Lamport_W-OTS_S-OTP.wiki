@@ -6,7 +6,7 @@ This document describes the user registration handler in the handlers package, w
 
 
 
-### 1. Verifying OTPThe OTP 
+### 1. Verifying OTP 
 
 verification process occurs in the Verify OTP Tab, where the user enters the Code Name, seed (or private key), and OTP to verify.
 

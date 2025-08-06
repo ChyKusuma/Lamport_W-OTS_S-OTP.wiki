@@ -1,5 +1,8 @@
 This document describes the user registration handler in the handlers package, which processes HTTP POST requests to register new users in a one-time password (OTP) system leveraging Lamport signatures and Merkle trees. 
 
+# Directory
+* [Signature models](https://github.com/ChyKusuma/Lamport_W-OTS_S-OTP/wiki/Winternitz-One%E2%80%90Time-Signature)
+
 # Overview
 
 ![verify](https://github.com/ChyKusuma/Lamport_W-OTS_S-OTP/blob/main/.github/workflows/verify/Screenshot%202025-07-16%20at%2001.48.01.png)

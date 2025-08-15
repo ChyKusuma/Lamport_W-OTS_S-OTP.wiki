@@ -1,5 +1,3 @@
-## Overview
-
 The package includes the following key components:
 - Argon2id Key Derivation: Generates deterministic cryptographic seeds for WOTS keypairs.
 - WOTS (Winternitz One-Time Signatures): Creates quantum-resistant keypairs for signing messages.

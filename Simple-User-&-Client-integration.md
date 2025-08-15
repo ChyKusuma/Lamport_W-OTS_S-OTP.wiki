@@ -1,5 +1,13 @@
 # Lamport OTP System Overview
 
+
+# Directory
+
+* [Register models](https://github.com/ChyKusuma/Lamport_W-OTS_S-OTP/wiki/Register-Handler)
+* [Request models](https://github.com/ChyKusuma/Lamport_W-OTS_S-OTP/wiki/Request-Handler)
+* [Verification  models](https://github.com/ChyKusuma/Lamport_W-OTS_S-OTP/wiki/Verify-Handler)
+* [Signature models](https://github.com/ChyKusuma/Lamport_W-OTS_S-OTP/wiki/Winternitz-One%E2%80%90Time-Signature)
+
 The Lamport OTP system is a secure, cryptographic authentication mechanism based on Lamport one-time signatures (a form of hash-based signatures). It acts as a "cryptographic magic box" by generating, signing, and verifying one-time passwords (OTPs) using unique, single-use keys derived from a user's private Lamport key pair. This ensures that each OTP can only be used once and is resistant to replay attacks, forgery, or interception due to its cryptographic properties.
 
 

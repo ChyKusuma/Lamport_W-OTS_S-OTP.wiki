@@ -1,6 +1,3 @@
-# Lamport OTP System Overview
-
-
 # Directory
 
 * [Register models](https://github.com/ChyKusuma/Lamport_W-OTS_S-OTP/wiki/Register-Handler)

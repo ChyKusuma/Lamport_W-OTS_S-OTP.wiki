@@ -79,10 +79,12 @@ If not found:
 
 
 Step 2: Read registration data
+```bash
       Required fields:
         - current_code_name (user ID)
         - current_device_token
         - display_code_name
+```
 
 Step 3: Validate user ID format
       Expected: 64-character SHA-256 hash
@@ -99,6 +101,7 @@ If invalid format:
 
 Step 4: Construct OTP request
       Data structure:
+```bash
         {
           "client_id": "generated-client-id",
           "user_id": "64-char-hash",
@@ -107,6 +110,7 @@ Step 4: Construct OTP request
           "timestamp": 1705307400,
           "expiry_time": 1705307430
         }
+```
 
 Step 5: Send to server
       Endpoint: /client/request-otp
@@ -128,3 +132,15 @@ Step 7: Generate OTP
       Creates Lamport hash chain
       Stores OTP_N for verification
       Returns transaction ID
+
+
+### 6. Server report
+
+Terminal 1 Output:
+
+```bash
+✅ Verification result: {"accountID":"829922292","clientID":"b914fc2f-0007-434b-9483-d5f005979165","event":"verification_result","otp":"8SKEGS2R","status":"burned","time":"2026-02-07T10:40:53Z","transactionID":"4b398bbc-6e7b-4520-bfba-550732d4abe6"}
+INFO: 2026/02/07 17:41:00 listen.go:975: {"accountID":"829922292","clientID":"b914fc2f-0007-434b-9483-d5f005979165","level":"info","message":"Received verification result","otp":"8SKEGS2R","status":"burned","time":"2026-02-07T10:41:00Z","transactionID":"4b398bbc-6e7b-4520-bfba-550732d4abe6"}
+```
+
+This output is to determining phase for client to either grant acsess if it said ``valid`` and rejected otherwise. 

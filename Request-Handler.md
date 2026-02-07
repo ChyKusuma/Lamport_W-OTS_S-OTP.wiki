@@ -102,14 +102,26 @@ If invalid format:
 Step 4: Construct OTP request
       Data structure:
 ```bash
-        {
-          "client_id": "generated-client-id",
-          "user_id": "64-char-hash",
-          "device_token": "from-registration",
-          "purpose": "bank_transaction",
-          "timestamp": 1705307400,
-          "expiry_time": 1705307430
-        }
+INFO: 2026/02/07 17:40:35 main.go:58: Updated LAMPORT_OTP_TCP_PORT to 9443 and LAMPORT_OTP_TCP_ADDR to localhost:9443
+👤 User: thisishowtheclientconnected
+🎯 Purpose: bank_transaction
+
+🕒 Current time: 1770460835
+🕒 Human readable: 2026-02-07T17:40:35+07:00
+⏰ Expiry time: 1770460865
+⏰ Expiry human readable: 2026-02-07T17:41:05+07:00
+📤 Sending request:
+{"client_id":"293c6e26-6463-4de2-bcfb-f596e876f802","device_token":"4cdd3a11eb13791a7ccff4d8eb15404a46cb91625dd4e3a88e6a843a97075a09","expiry_time":1770460865,"purpose":"bank_transaction","timestamp":1770460835,"user_id":"e6c860c7b662a4ba3f9e057e8c636adbe59b78a336c45e59ab28135f336917a5"}
+🌐 Sending to: http://localhost:8080/client/request-otp
+✅ OTP request sent successfully
+📋 Response:
+  Transaction ID: 4b398bbc-6e7b-4520-bfba-550732d4abe6
+  Status: otp_generated
+  Expires at: 2026-02-07T17:41:05+07:00
+
+📢 OTP has been sent to the user's GUI for signing.
+Waiting for verification result...
+(Run 'lamport-otp client-listen' in another terminal to monitor results)
 ```
 
 Step 5: Send to server

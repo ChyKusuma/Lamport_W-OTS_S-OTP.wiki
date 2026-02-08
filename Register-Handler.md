@@ -82,9 +82,9 @@ This enables:
 * ✅ No key distribution problems
 
 
-**4. Server-Side Registration Processing**
+### 3. Server-Side Registration Processing
 
-**4.1 The Merkle Tree Registration Proof**
+**3.1 The Merkle Tree Registration Proof**
 
 ```bash
 Server Registration Process:
@@ -115,7 +115,7 @@ Server Registration Process:
 * Scalable to millions of users
 
 
-**4.2 Account ID Validation Rules**
+**3.2 Account ID Validation Rules**
 
 
 ```bash
@@ -131,7 +131,7 @@ Valid Account ID:      Invalid Account ID:
 Business Logic: Prevents common fake/test account numbers while maintaining genuine account diversity.
 
 
-**5. Seed-Based Recovery System**
+### 4. Seed-Based Recovery System
 
 ```bash
 Two Seed Types:
@@ -148,7 +148,7 @@ Two Seed Types:
 ```
 
 
-**5.1 Seed Architecture**
+**4.1 Seed Architecture**
 
 ```bash
 Two Seed Types:
@@ -165,13 +165,13 @@ Two Seed Types:
 ```
 
 
-**5.2 Seed Recovery Flow**
+**4.2 Seed Recovery Flow**
 
 
 ![registration process](https://github.com/ChyKusuma/Lamport_W-OTS_S-OTP/blob/main/.github/workflows/register/rec.svg)
 
 
-### 6. Cryptographic Lamport Signature
+### 5. Cryptographic Lamport Signature
 
 
 ```bash
@@ -196,9 +196,9 @@ Security Property:
 ```
 
 
-### 7. Local State Management
+### 6. Local State Management
 
-**7.1 The Registration File**
+**6.1 The Registration File**
 
 ```bash
 Location: ~/.lamport-otp/registration.json
@@ -216,7 +216,7 @@ Contents:
 ```
 
 
-**7.2 Key Storage Architecture**
+**6.2 Key Storage Architecture**
 
 
 ```bash
@@ -238,7 +238,7 @@ Level 3: Memory Protection
 ```
 
 
-### 8. Post-Registration State
+### 7. Post-Registration State
 
 
 ```bash

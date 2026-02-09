@@ -5,7 +5,7 @@
 
 ## Overview
 
-### 1. CLI Operations (Client-Listener)
+### 1. CLI Operations (Client-Event)
 
 Terminal 1: Setup SOTP Listener
 ```bash
@@ -15,7 +15,7 @@ go run main.go client-listen
 ![](https://github.com/ChyKusuma/Lamport_W-OTS_S-OTP/blob/main/.github/workflows/client/Screenshot%202026-02-07%20at%2017.40.50.png)
 
 
-### 2. CLI Operations (Client-Event)
+### 2. CLI Operations (Client-Listener)
 
 Terminal 2: Setup OTP Listener
 ```bash

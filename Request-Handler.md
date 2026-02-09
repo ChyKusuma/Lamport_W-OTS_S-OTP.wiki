@@ -7,7 +7,7 @@
 
 ### 1. CLI Operations (Client-Event)
 
-Terminal 1: Setup SOTP Listener
+Terminal 1: Setup SOTP Event
 ```bash
 cd desktop/lamport-otp/cli
 go run main.go client-listen
